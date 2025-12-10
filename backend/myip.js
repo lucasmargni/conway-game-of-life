@@ -1,19 +1,21 @@
-/*
-Ver ip local en Linux
-En terminal: ip addr show
+import os from 'os';
 
-Buscamos el relacionado con la ip local, en mi caso es wlp3s0
-En la línea que contiene inet, buscamos la ip y la copiamos sin la máscara (172.16.100.208/16 por ej)
-*/
+function getLocalIP() {
+    const interfaces = os.networkInterfaces();
 
-//Val
-//const ip = '192.168.1.88';
+    for (const name of Object.keys(interfaces)) {
+        for (const net of interfaces[name] || []) {
+            // IPv4, no interna (no 127.0.0.1)
+            if (net.family === 'IPv4' && !net.internal) {
+                return net.address;
+            }
+        }
+    }
 
-//Lucasss
-//const ip = '192.168.0.108';
+    return '127.0.0.1';
+}
 
-//Facu i6
-const ip = '172.16.100.208';
+const ip = getLocalIP();
 
 const API_URL = `http://${ip}:3017`;
 
